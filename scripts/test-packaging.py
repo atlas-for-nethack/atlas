@@ -396,7 +396,7 @@ class PackagingTests(unittest.TestCase):
                          'engine/hints', 'engine/sysconf', 'scripts/build-engine.sh',
                          'scripts/package.py', 'scripts/source-pins.json',
                          'docs/SOURCE.md', 'README.md', 'AGENTS.md', 'LICENSE.txt', 'LICENSES.md', '.gitignore',
-                         'mise.toml', 'mise.lock',
+                         'scripts/js-tests/mise.toml', 'scripts/js-tests/mise.lock',
                          'vendor/NetHack-5.0.0/src/allmain.c',
                          'vendor/NetHack-5.0.0/win/shim/winshim.c',
                          'vendor/NetHack-5.0.0/sys/unix/hints/atelier')
@@ -427,6 +427,8 @@ class PackagingTests(unittest.TestCase):
             self.assertFalse(any(name.startswith('engine/runtime') for name in archive.getnames()))
             self.assertIn('scripts/source-pins.json', archive.getnames())
             self.assertIn('scripts/package.py', archive.getnames())
+            self.assertIn('scripts/js-tests/mise.toml', archive.getnames())
+            self.assertIn('scripts/js-tests/mise.lock', archive.getnames())
             self.assertIn('tools/tileset-preview/index.html', archive.getnames())
             self.assertEqual(archive.extractfile('LICENSE.txt').read(), b'valid source\n')
             self.assertEqual(archive.extractfile('LICENSES.md').read(), b'valid source\n')

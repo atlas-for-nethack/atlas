@@ -11,6 +11,8 @@ locks owned by a live engine.
 Build prerequisites and normal player installation are in the [README](../README.md).
 For engine changes, rebuild the engine before the app. A release needs Universal 2
 engine and recovery binaries; `ENGINE_ARCH=native` is only for local iteration.
+To use the locked Node.js version for JavaScript tests, use the mise commands in
+the [build instructions](../README.md#build-from-source).
 
 ```sh
 ./scripts/build-engine.sh
@@ -250,8 +252,8 @@ The following limits remain relevant:
   and `Program in disorder!`; navigation, corridor restoration and save/restore
   completed. No upstream patch or warning suppression has been applied.
 
-On November 25, 2026, a focused static scan of the then-current `f6b6cec`
-branch found no reportable finding in the bridge, imported tilesets, recovery,
+On November 25, 2026, a focused static scan of commit `f6b6cec`
+found no reportable finding in the bridge, imported tilesets, recovery,
 build pins or engine input. That scan was not exhaustive and did not inspect
 generated or downloaded source. A diff-scan attempt on this branch failed to
 resolve its Git HEAD; all changed text files were reviewed directly. The app
@@ -271,8 +273,20 @@ native Cocoa/WebKit smoke test passed on Apple Silicon for startup, map,
 inventory, inspection, save, restore and quit. The first native test attempt
 aborted inside macOS application registration under the command sandbox; the
 same test passed outside that sandbox. PNG pixels generated from the five
-recipes matched shipped artwork, and only the provenance hash of the changed
-packaging helper was updated; shipped PNG bytes were retained.
+recipes matched shipped artwork.
+
+The December 2 review found that mise shims could block the normal app build in
+a fresh checkout while the Node.js config lived at the root. The lock and config
+now live under `scripts/js-tests/`, which is included in the distributed source
+archive. Trusting that config is part of opting into the locked JavaScript tools.
+With the same shims on PATH and no trust step for the app build, the updated
+build replaced a cached Lua 5.4.8 runtime and passed Universal 2 bundle
+verification. Its bundled engine restored an isolated save made with Lua 5.4.8
+at the original turn and position. Both female and male native smoke tests
+passed on Apple Silicon, along with the engine, recovery, packaging and locked
+Node.js tests. The documented offline build also passed from the bundled
+source and artwork in a clean directory without Git. Intel slices received
+structural checks.
 
 [NetHack's C500-6 and C500-12 reports](https://www.nethack.org/v500/bugs.html)
 remain in the pinned 5.0.0 source. [C500-6's container buffer
