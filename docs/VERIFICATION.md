@@ -119,6 +119,14 @@ contents and creates a checksum. Build/release outputs belong outside Git.
 
 ## Evidence and limits
 
+On 2026-12-02, the v1.1.1 release candidate (build 3) passed the Universal 2
+engine and app builds, the upstream source audit, and bundle checks for the
+linked Lua version, resources, sources, licenses and local signature. The
+release engine and recovery tests passed. An isolated native Cocoa/WebKit
+smoke test on Apple Silicon with macOS 27.2.1 covered startup, movement,
+inventory, inspection, save, exact restore and quit. The Intel slices and
+macOS 13 deployment target passed structural checks.
+
 On 2026-10-08, the README clarification for issue #2 was checked against the
 pinned NetHack 5.0 source: the Deaf property, ambient sounds, monster speech,
 chat replies, hearing-dependent item use and hearing-message handling.
