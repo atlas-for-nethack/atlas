@@ -101,6 +101,16 @@ The build downloads checksum-pinned NetHack and Lua sources, compiles both archi
 
 No additional packages are required for the build. The artwork and icon are already in the repository. Pillow is needed only to regenerate tile assets; Node.js is needed only for the focused JavaScript tests. Later builds can reuse the downloaded source archives.
 
+Install mise to use the locked Node.js version for JavaScript tests on Apple
+Silicon and Intel Macs. Run these commands from the repository root.
+[mise installation guide](https://mise.jdx.dev/getting-started.html)
+
+```sh
+mise -C scripts/js-tests trust mise.toml
+mise -C scripts/js-tests install --locked
+mise -C scripts/js-tests exec -- node ../../web/input.test.js
+```
+
 The engine is a separate C process with a custom window port; it retains the upstream NetHack game rules. Cocoa and system WebKit provide the desktop shell and interface.
 
 The [living NetHack fork record](docs/ENGINE_FORK.md) documents the optional Beginner starting-supply hook, the window-port replacement, dated change notices and the source packaged with each build.
